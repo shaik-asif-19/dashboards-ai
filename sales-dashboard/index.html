@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-shell">
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">Sales Analytics</p>
+                <h1>Sales Dashboard</h1>
+                <p class="subtitle">Key metrics and visual insights for revenue performance.</p>
+            </div>
+            <div class="dashboard-actions">
+                <div class="summary-cards">
+                    <div class="card">
+                        <span>Total Revenue</span>
+                        <strong id="totalRevenue">$1.24M</strong>
+                    </div>
+                    <div class="card">
+                        <span>Growth</span>
+                        <strong id="growthRate">+18.6%</strong>
+                    </div>
+                    <div class="card">
+                        <span>Active Regions</span>
+                        <strong id="activeRegions">6</strong>
+                    </div>
+                </div>
+                <div class="upload-panel">
+                    <label for="csvUpload">Upload CSV data</label>
+                    <input type="file" id="csvUpload" accept=".csv">
+                    <small>Supported headers: month,sales,region,revenue,category,share,segment,distribution,channel,score</small>
+                    <div class="status-text" id="statusMessage">Upload CSV to refresh charts.</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            <section class="panel large">
+                <div class="panel-header">
+                    <h2>Monthly Sales Trend</h2>
+                    <p>Revenue progression over the last 12 months.</p>
+                </div>
+                <canvas id="salesTrendChart"></canvas>
+            </section>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Revenue by Region</h2>
+                </div>
+                <canvas id="regionRevenueChart"></canvas>
+            </section>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Product Category Share</h2>
+                </div>
+                <canvas id="categoryShareChart"></canvas>
+            </section>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Customer Segment Distribution</h2>
+                </div>
+                <canvas id="segmentDistributionChart"></canvas>
+            </section>
+
+            <section class="panel large">
+                <div class="panel-header">
+                    <h2>Marketing Channel Performance</h2>
+                </div>
+                <canvas id="channelPerformanceChart"></canvas>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
